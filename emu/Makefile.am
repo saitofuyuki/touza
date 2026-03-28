@@ -24,7 +24,7 @@ EXTRA_libtouza_local_la_SOURCES = emu_msg.F90
 
 noinst_SCRIPTS =
 if MAINTAINER_MODE
-noinst_SCRIPTS += wrap-ugg.sh demo_stp.sh.in
+noinst_SCRIPTS += wrap-ugg.sh demo_stp.sh
 endif
 
 AM_FCFLAGS_MODULE += $(FC_MODULE_touza_std)

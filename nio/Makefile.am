@@ -121,6 +121,7 @@ $(TESTS):
 check_targets_all = check-record
 
 distclean-local: distclean-logdir
+	@if test -h $(test_helpd); then rm -f $(test_helpd); else true; fi
 
 distclean-logdir:
 	@if test -d $(WTEST_LOGDIR); then rm -rf $(WTEST_LOGDIR); else :; fi
@@ -184,9 +185,6 @@ $(CAL_SWITCH):
 	@cp $(srcdir)/../cal/$@ .
 
 test_helpd	=	bin
-
-distclean-local:
-	if test -h $(test_helpd); then rm -f $(test_helpd); else true; fi
 
 link-bin:
 	@sub=$(test_helpd); bin=$(srcdir)/$${sub}; \
