@@ -124,7 +124,7 @@ distclean-local: distclean-logdir
 	@if test -h $(test_helpd); then rm -f $(test_helpd); else true; fi
 
 distclean-logdir:
-	@if test -d $(WTEST_LOGDIR); then rm -rf $(WTEST_LOGDIR); else :; fi
+	am__arg=$(WTEST_LOGDIR); $(am__touza_distclean_logdir)
 
 $(check_targets_all):
 	echo TESTS=`echo "$@" | sed -e 's/^check-//'` >&2

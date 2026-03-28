@@ -42,7 +42,7 @@ EXTRA_DIST+=$(WTCin)
 distclean-local: distclean-logdir
 
 distclean-logdir:
-	@if test -d $(WTC_LOGDIR); then rm -rf $(WTC_LOGDIR); else :; fi
+	am__arg=$(WTC_LOGDIR); $(am__touza_distclean_logdir)
 
 $(WTC): $(srcdir)/$(WTCin)
 	if sed -e 's!@XNEW@!$(builddir)/test_calendar_comp!g' \

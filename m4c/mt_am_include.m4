@@ -47,6 +47,9 @@ endif
 ${AX_NULL}AM_FCFLAGS_MODULE=
 ${AX_NULL}AM_FCFLAGS+=${AX_DOLLAR}(AM_FCFLAGS_MODULE)
 
+## usage: am__arg=DIRECTORY; ${AX_DOLLAR}(am__touza_distclean_logdir)
+am__touza_distclean_logdir = @(if test -d ${AX_DOLLAR}${AX_DOLLAR}{am__arg-}; then rm -rf ${AX_DOLLAR}${AX_DOLLAR}{am__arg-}; else :; fi)
+
 moddir      = @moddir@
 install-exec-hook: install-mod
 uninstall-hook: uninstall-mod
