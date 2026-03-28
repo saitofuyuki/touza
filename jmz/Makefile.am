@@ -1,15 +1,18 @@
 # touza/jmz Makefile.am
 # Maintainer:  SAITO Fuyuki
 # Created: Nov 21 2021
-# Time-stamp: <2025/05/23 13:14:47 fuyuki Makefile.am>
+# Time-stamp: <2026/12/24 17:26:40 fuyuki Makefile.am>
 
-# Copyright (C) 2021,2022,2023,2024,2025
+# Copyright (C) 2021-2026
 #           Japan Agency for Marine-Earth Science and Technology
 # Licensed under the Apache License, Version 2.0
 #   (https://www.apache.org/licenses/LICENSE-2.0)
 
 ACLOCAL_AMFLAGS = -I ../m4c
 EXTRA_DIST =
+
+# not a clean solution....
+am__touza_gen_script = $(top_srcdir)/../build-aux/gen_script_safe
 
 AM_FCFLAGS += $(AM_FCFLAGS_MODULE)
 AM_FCFLAGS_MODULE = $(DEBUG) $(TOUZA_CFLAGS)
@@ -101,22 +104,23 @@ $(chak_OBJECTS): $(noinst_LTLIBRARIES)
 chak_opr.lo $(chak_opr_OBJECTS): $(chak_lib_OBJECTS) $(chak_to_include)
 
 jmzdepf90: jmzdepf90.sh.in
-	sed -e 's,[@]ZSH[@],$(ZSH),g' < $< >$@
-	chmod +x $@
+	$(SHELL) $(am__touza_gen_script) $@ \
+		sed -e 's,[@]ZSH[@],$(ZSH),g' $<
 
 demo-chak.sh: demo-chak.sh.in
-	@sed -e 's,[@]ZSH[@],$(ZSH),g' \
-         -e 's,[@]srcdir[@],$(srcdir),g' \
-		$< >$@; chmod +x $@
+	$(SHELL) $(am__touza_gen_script) $@ \
+		sed -e 's,[@]ZSH[@],$(ZSH),g' \
+			-e 's,[@]srcdir[@],$(srcdir),g' $<
 
 demo-convoy.sh: demo-convoy.sh.in
-	@sed -e 's,[@]ZSH[@],$(ZSH),g' \
-         -e 's,[@]srcdir[@],$(srcdir),g' \
-		$< >$@; chmod +x $@
+	$(SHELL) $(am__touza_gen_script) $@ \
+		sed -e 's,[@]ZSH[@],$(ZSH),g' \
+			-e 's,[@]srcdir[@],$(srcdir),g' $<
 
 ocheck.sh: ocheck.sh.in
-	@sed -e 's,[@]CHAK[@],$(abs_builddir)/$(CHAK),g' \
-		 -e 's,[@]CHAK_OPTS[@],$(CHAK_OPTS),g' < $< >$@; chmod +x $@
+	$(SHELL) $(am__touza_gen_script) $@ \
+		sed -e 's,[@]CHAK[@],$(abs_builddir)/$(CHAK),g' \
+			-e 's,[@]CHAK_OPTS[@],$(CHAK_OPTS),g' $<
 
 gtfna: $(GTEML_SRC) gtfna.in
 gtfnb: $(GTEML_SRC) gtfnb.in

@@ -1,9 +1,9 @@
 # touza/ppp Makefile.am
 # Maintainer:  SAITO Fuyuki
 # Created: Jan 26 2022
-# Time-stamp: <2025/08/22 12:23:37 fuyuki Makefile.am>
+# Time-stamp: <2026/12/24 16:45:50 fuyuki Makefile.am>
 
-# Copyright (C) 2022-2025
+# Copyright (C) 2022-2026
 #           Japan Agency for Marine-Earth Science and Technology
 # Licensed under the Apache License, Version 2.0
 #   (https://www.apache.org/licenses/LICENSE-2.0)
@@ -88,10 +88,9 @@ EXTRA_DIST+=$(WTCin)
 
 $(WTC): $(srcdir)/$(WTCin)
 	@echo "Generate $@."
-	@if sed -e 's![@]srcdir@!$(srcdir)!g' \
-			-e 's![@]MPIRUN@!$(MPIRUN)!g' $(srcdir)/$(WTCin) > $@; \
-	then chmod +x $@; \
-	else rm -f $@; false; fi
+	$(SHELL) $(am__touza_gen_script) $@ \
+		sed -e 's![@]srcdir@!$(srcdir)!g' \
+			-e 's![@]MPIRUN@!$(MPIRUN)!g' $(srcdir)/$(WTCin)
 
 include Makedep.inc
 

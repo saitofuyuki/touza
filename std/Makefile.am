@@ -1,9 +1,9 @@
 # touza/std Makefile.am
 # Maintainer:  SAITO Fuyuki
 # Created: May 27 2020
-# Time-stamp: <2025/07/14 21:26:10 fuyuki Makefile.am>
+# Time-stamp: <2026/12/24 16:46:28 fuyuki Makefile.am>
 #
-# Copyright (C) 2020-2025
+# Copyright (C) 2020-2026
 #           Japan Agency for Marine-Earth Science and Technology
 #
 # Licensed under the Apache License, Version 2.0
@@ -82,12 +82,11 @@ test_std_env_LDADD = $(TEST_COMMON_LIBS)
 EXTRA_test_std_env_DEPENDENCIES = $(test_std_env_LDADD)
 
 $(WTE): $(srcdir)/$(WTEin)
-	@if sed -e 's!@XENV@!$(builddir)/test_stdenv!g' \
-		-e 's!@TEST_FILE_UNIT_BGN@!$(TEST_FILE_UNIT_BGN)!g'  \
-		-e 's!@TEST_FILE_UNIT_END@!$(TEST_FILE_UNIT_END)!g' \
-		$(srcdir)/$(WTEin) > $@; \
-	then chmod +x $@; \
-	else rm -f $@; fi
+	$(SHELL) $(am__touza_gen_script) $@ \
+		sed -e 's!@XENV@!$(builddir)/test_stdenv!g' \
+			-e 's!@TEST_FILE_UNIT_BGN@!$(TEST_FILE_UNIT_BGN)!g'  \
+			-e 's!@TEST_FILE_UNIT_END@!$(TEST_FILE_UNIT_END)!g' \
+			$(srcdir)/$(WTEin)
 
 check_PROGRAMS += test_std_sus
 test_std_sus_SOURCES = std_sus.F90

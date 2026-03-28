@@ -1,9 +1,9 @@
 # touza/calendar Makefile.am
 # Maintainer:  SAITO Fuyuki
 # Created: May 27 2020
-# Time-stamp: <2025/08/22 12:23:15 fuyuki Makefile.am>
+# Time-stamp: <2026/12/24 16:41:08 fuyuki Makefile.am>
 
-# Copyright (C) 2020-2025
+# Copyright (C) 2020-2026
 #           Japan Agency for Marine-Earth Science and Technology
 # Licensed under the Apache License, Version 2.0
 #   (https://www.apache.org/licenses/LICENSE-2.0)
@@ -45,12 +45,11 @@ distclean-logdir:
 	am__arg=$(WTC_LOGDIR); $(am__touza_distclean_logdir)
 
 $(WTC): $(srcdir)/$(WTCin)
-	if sed -e 's!@XNEW@!$(builddir)/test_calendar_comp!g' \
+	$(SHELL) $(am__touza_gen_script) $@ \
+		sed -e 's!@XNEW@!$(builddir)/test_calendar_comp!g' \
 			-e 's!@XOLD@!$(builddir)/test_calendar_trad!g' \
 			-e 's!@XMAT@!$(builddir)/test_calendar_matsiro!g' \
-			-e 's!@XILS@!$(builddir)/test_calendar_ils!g' $(srcdir)/$(WTCin) > $@; \
-		then chmod +x $@; \
-		else rm -f $@; fi
+			-e 's!@XILS@!$(builddir)/test_calendar_ils!g' $(srcdir)/$(WTCin)
 
 LOG_COMPILER	=	$(builddir)/$(WTC)
 TEST_NUM		=	0
