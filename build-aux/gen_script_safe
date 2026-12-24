@@ -1,0 +1,15 @@
+#!/bin/sh
+# Time-stamp: <2026/12/24 16:28:02 fuyuki gen_script_safe>
+# usage: gen_script_safe OUTPUT-FILE [COMMANDS....]
+
+set -e
+
+file="$1"
+shift
+if "$@" > "$file"; then
+  chmod +x "$file"
+  exit $?
+fi
+
+rm -f "$file"
+exit 1

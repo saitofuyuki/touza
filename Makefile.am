@@ -1,9 +1,9 @@
 # touza Makefile.am
 # Maintainer:  SAITO Fuyuki
 # Created: Jun 5 2020
-# Time-stamp: <2025/06/20 12:28:25 fuyuki Makefile.am>
+# Time-stamp: <2026/12/24 16:50:56 fuyuki Makefile.am>
 
-# Copyright (C) 2020-2025
+# Copyright (C) 2020-2026
 #           Japan Agency for Marine-Earth Science and Technology
 #
 # Licensed under the Apache License, Version 2.0
@@ -11,6 +11,7 @@
 
 ACLOCAL_AMFLAGS	=	-I m4c
 EXTRA_DIST	=	bootstrap README-touza.org LICENSE NOTICE
+EXTRA_DIST +=   $(am__touza_gen_script)
 include $(top_srcdir)/aminclude_static.am
 
 include_HEADERS		= touza.h $(CONFIG_HEADER)

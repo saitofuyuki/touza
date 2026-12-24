@@ -1,10 +1,17 @@
 # TOUZA news
 # Maintainer: SAITO Fuyuki
-# Time-stamp: <2025/10/30 10:19:21 fuyuki NEWS>
+# Time-stamp: <2026/12/24 18:14:42 fuyuki NEWS>
 
 TOUZA news - user-visible changes
 
 Please refer ChangeLog and git log for more information.
+
+* Changes in 1.17.0.1 from 1.17.0
+** Integrated master and non-maintainer updates (partially).
+Thanks to the suggestion, make check is now safer.
+Originally =$(call function)= is adopted to fix them, however, this is
+not portable.  Inspired by the fix, a new helper script is hacked as a
+workaround.
 
 * Changes in 1.17.0 from 1.16.9
 ** Beta-release for miroc-7 default
