@@ -1,7 +1,7 @@
 # TOUZA/Nio Makefile.am
 # Maintainer:  SAITO Fuyuki
 # Created: Oct 11 2021
-# Time-stamp: <2026/12/24 16:45:14 fuyuki Makefile.am>
+# Time-stamp: <2026/12/24 22:04:13 fuyuki Makefile.am>
 
 # Copyright (C) 2021-2026
 #           Japan Agency for Marine-Earth Science and Technology
@@ -80,7 +80,7 @@ check_PROGRAMS += test_nio_control
 check_PROGRAMS += test_nio test_nio_miroc
 if with_nctcdf
 check_PROGRAMS+= test_nio_nctcdf
-TEST_COMMON_LIBS += $(NETCDF4_FLIBS) $(NETCDF4_LIBS)
+TEST_COMMON_NETCDF4 = $(NETCDF4_FLIBS) $(NETCDF4_LIBS)
 endif
 
 if have_iso_c_binding
@@ -88,19 +88,19 @@ check_PROGRAMS += test_nio_bindc
 endif
 
 test_nio_header_SOURCES = $(TEST_COMMON_SOURCES) nio_header.F90
-test_nio_header_LDADD = $(TEST_COMMON_LIBS)
+test_nio_header_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_header_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO_HEADER=1
-EXTRA_test_nio_header_DEPENDENCIES = $(test_nio_header_LDADD)
+EXTRA_test_nio_header_DEPENDENCIES = $(TEST_COMMON_LIBS)
 
 test_nio_record_SOURCES = $(TEST_COMMON_SOURCES) nio_record.F90
-test_nio_record_LDADD = $(TEST_COMMON_LIBS)
+test_nio_record_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_record_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO_RECORD=1
-EXTRA_test_nio_record_DEPENDENCIES = $(test_nio_record_LDADD)
+EXTRA_test_nio_record_DEPENDENCIES = $(TEST_COMMON_LIBS)
 
 test_nio_sparse_SOURCES = $(TEST_COMMON_SOURCES) nio_sparse.F90
-test_nio_sparse_LDADD = $(TEST_COMMON_LIBS)
+test_nio_sparse_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_sparse_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO_SPARSE=1
-EXTRA_test_nio_sparse_DEPENDENCIES = $(test_nio_sparse_LDADD)
+EXTRA_test_nio_sparse_DEPENDENCIES = $(TEST_COMMON_LIBS)
 
 WTEST_LOGDIR = log
 WTEST = wtest.sh
@@ -136,47 +136,47 @@ $(WTEST): $(srcdir)/$(WTESTin)
 			-e 's![@]FC_COMPILER_VENDOR[@]!@FC_COMPILER_VENDOR@!' $(srcdir)/$(WTESTin)
 
 test_nio_cache_SOURCES = $(TEST_COMMON_SOURCES) nio_cache.F90
-test_nio_cache_LDADD = $(TEST_COMMON_LIBS)
+test_nio_cache_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_cache_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO_CACHE=1
-EXTRA_test_nio_cache_DEPENDENCIES = $(test_nio_cache_LDADD)
+EXTRA_test_nio_cache_DEPENDENCIES = $(TEST_COMMON_LIBS)
 
 test_nio_control_SOURCES = $(TEST_COMMON_SOURCES) nio_control.F90
-test_nio_control_LDADD = $(TEST_COMMON_LIBS)
+test_nio_control_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_control_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO_CONTROL=1
-EXTRA_test_nio_control_DEPENDENCIES = $(test_nio_control_LDADD)
+EXTRA_test_nio_control_DEPENDENCIES = $(TEST_COMMON_LIBS)
 
 if BUILD_div
 test_nio_division_SOURCES = $(TEST_COMMON_SOURCES) nio_division.F90
-test_nio_division_LDADD = $(TEST_COMMON_LIBS)
+test_nio_division_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_division_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO_DIVISION=1
-EXTRA_test_nio_division_DEPENDENCIES = $(test_nio_division_LDADD)
+EXTRA_test_nio_division_DEPENDENCIES = $(TEST_COMMON_LIBS)
 endif
 
 test_nio_SOURCES = $(TEST_COMMON_SOURCES) nio.F90
-test_nio_LDADD = $(TEST_COMMON_LIBS)
+test_nio_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO=1
-EXTRA_test_nio_LDEPENDENCIES = $(test_nio_LDADD)
+EXTRA_test_nio_LDEPENDENCIES = $(TEST_COMMON_LIBS)
 
 CAL_SWITCH = calendar_miroc.F90
 CLEANFILES += $(CAL_SWITCH)
 
 test_nio_miroc_SOURCES = $(TEST_COMMON_SOURCES) nio_miroc.F90
 nodist_test_nio_miroc_SOURCES = $(CAL_SWITCH)
-test_nio_miroc_LDADD = $(FC_LDADD_touza_cal) $(TEST_COMMON_LIBS)
+test_nio_miroc_LDADD = $(FC_LDADD_touza_cal) $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_miroc_CPPFLAGS	= $(AM_CPPFLAGS) -DTEST_NIO_MIROC=1 $(FC_INCLUDE_touza_cal)
 test_nio_miroc_FCFLAGS = $(AM_FCFLAGS) $(FC_MODULE_touza_cal) $(FC_MODULE_touza_ppp)
 
 test_nio_nctcdf_SOURCES = $(TEST_COMMON_SOURCES) nio_nctcdf.F90
-test_nio_nctcdf_LDADD = $(TEST_COMMON_LIBS)
+test_nio_nctcdf_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_nctcdf_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO_NCTCDF=1
 test_nio_nctcdf_FCFLAGS = $(AM_FCFLAGS)
 
 test_nio_bindc_SOURCES = test_nio_bindc.c touza_nio_interface.h touza_nio_param.h
-test_nio_bindc_LDADD = $(TEST_COMMON_LIBS) $(FCLIBS)
+test_nio_bindc_LDADD = $(TEST_COMMON_LIBS) $(FCLIBS) $(TEST_COMMON_NETCDF4)
 
 check_PROGRAMS += test_nio_std
 test_nio_std_SOURCES = $(TEST_COMMON_SOURCES) nio_std.F90
-test_nio_std_LDADD = $(TEST_COMMON_LIBS)
+test_nio_std_LDADD = $(TEST_COMMON_LIBS) $(TEST_COMMON_NETCDF4)
 test_nio_std_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_NIO_STD=1
 
 $(CAL_SWITCH):
