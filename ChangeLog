@@ -1,3 +1,11 @@
+Release-1.17.0.1 / 2026-12-24
+=============================
+
+  * Integrated master and non-maintainer updates.
+  * build-aux: implemented gen_script_safe for portability.
+  * Imported a common snippet for clean-up.
+  * nio: (wtest) [severe] escaped srcdir.
+
 Release-1.17.0 / 2025-10-30
 ===========================
 
