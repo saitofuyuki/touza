@@ -1,9 +1,9 @@
 # TOUZA/Nio Makefile.am
 # Maintainer:  SAITO Fuyuki
 # Created: Oct 11 2021
-# Time-stamp: <2025/08/22 12:23:30 fuyuki Makefile.am>
+# Time-stamp: <2026/12/24 16:45:14 fuyuki Makefile.am>
 
-# Copyright (C) 2021-2025
+# Copyright (C) 2021-2026
 #           Japan Agency for Marine-Earth Science and Technology
 # Licensed under the Apache License, Version 2.0
 #   (https://www.apache.org/licenses/LICENSE-2.0)
@@ -121,20 +121,19 @@ $(TESTS):
 check_targets_all = check-record
 
 distclean-local: distclean-logdir
+	@if test -h $(test_helpd); then rm -f $(test_helpd); else true; fi
 
 distclean-logdir:
-	@if test -d $(WTEST_LOGDIR); then rm -rf $(WTEST_LOGDIR); else :; fi
+	am__arg=$(WTEST_LOGDIR); $(am__touza_distclean_logdir)
 
 $(check_targets_all):
 	echo TESTS=`echo "$@" | sed -e 's/^check-//'` >&2
 	$(MAKE) check TESTS=`echo "$@" | sed -e 's/^check-//'`
 
 $(WTEST): $(srcdir)/$(WTESTin)
-	@if sed -e 's!@srcdir@!$(srcdir)!g' \
-	        -e 's![@]FC_COMPILER_VENDOR[@]!@FC_COMPILER_VENDOR@!' \
-		$(srcdir)/$(WTESTin) > $@; \
-	then chmod +x $@; \
-	else rm -f $@; fi
+	$(SHELL) $(am__touza_gen_script) $@ \
+		sed -e 's![@]srcdir[@]!$(srcdir)!g' \
+			-e 's![@]FC_COMPILER_VENDOR[@]!@FC_COMPILER_VENDOR@!' $(srcdir)/$(WTESTin)
 
 test_nio_cache_SOURCES = $(TEST_COMMON_SOURCES) nio_cache.F90
 test_nio_cache_LDADD = $(TEST_COMMON_LIBS)
@@ -184,9 +183,6 @@ $(CAL_SWITCH):
 	@cp $(srcdir)/../cal/$@ .
 
 test_helpd	=	bin
-
-distclean-local:
-	if test -h $(test_helpd); then rm -f $(test_helpd); else true; fi
 
 link-bin:
 	@sub=$(test_helpd); bin=$(srcdir)/$${sub}; \

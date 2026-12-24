@@ -1,7 +1,7 @@
 dnl Filename:   touza/m4c/mt_am_include.m4
 dnl Maintainer: SAITO Fuyuki
 dnl Created:    Jun 16 2020
-dnl Time-stamp: <2025/10/27 13:20:43 fuyuki mt_am_include.m4>
+dnl Time-stamp: <2026/12/24 16:54:51 fuyuki mt_am_include.m4>
 
 dnl Copyright: 2020-2025 JAMSTEC
 dnl Licensed under the Apache License, Version 2.0
@@ -46,6 +46,11 @@ endif
 
 ${AX_NULL}AM_FCFLAGS_MODULE=
 ${AX_NULL}AM_FCFLAGS+=${AX_DOLLAR}(AM_FCFLAGS_MODULE)
+
+## usage: ${AX_DOLLAR}(SHELL) ${AX_DOLLAR}(am__touza_gen_script) FILE [COMMANDS....]
+am__touza_gen_script = ${AX_DOLLAR}(BUILD_AUX)/gen_script_safe
+## usage: am__arg=DIRECTORY; ${AX_DOLLAR}(am__touza_distclean_logdir)
+am__touza_distclean_logdir = (if test -d ${AX_DOLLAR}${AX_DOLLAR}{am__arg-}; then rm -rf ${AX_DOLLAR}${AX_DOLLAR}{am__arg-}; else :; fi)
 
 moddir      = @moddir@
 install-exec-hook: install-mod
