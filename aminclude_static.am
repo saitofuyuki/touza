@@ -1,7 +1,6 @@
 
 # aminclude_static.am generated automatically by Autoconf
-# from AX_AM_MACROS_STATIC on Thu Oct 30 10:21:05 JST 2025
-
+# from AX_AM_MACROS_STATIC
 BUILD_AUX  =    $(top_srcdir)/build-aux
 CLEANFILES =
 MOSTLYCLEANFILES =
@@ -32,6 +31,9 @@ endif
 
 AM_FCFLAGS_MODULE=
 AM_FCFLAGS+=$(AM_FCFLAGS_MODULE)
+
+am__touza_gen_script = $(BUILD_AUX)/gen_script_safe
+am__touza_distclean_logdir = (if test -d $${am__arg-}; then rm -rf $${am__arg-}; else :; fi)
 
 moddir      = @moddir@
 install-exec-hook: install-mod
