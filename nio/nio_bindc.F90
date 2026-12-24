@@ -1,7 +1,7 @@
 !!!_! nio_bindc.F90 - TOUZA/Nio bind(c) interfaces
 ! Maintainer: SAITO Fuyuki
 ! Created: Feb 16 2023
-#define TIME_STAMP 'Time-stamp: <2025/10/28 08:34:17 fuyuki nio_bindc.F90>'
+#define TIME_STAMP 'Time-stamp: <2026/12/24 23:02:41 fuyuki nio_bindc.F90>'
 !!!_! MANIFESTO
 !
 ! Copyright (C) 2023, 2024, 2025
@@ -963,7 +963,7 @@ contains
        endif
        lmd = control_deep(md, mode)
        if (md.ge.MODE_SHALLOW) then
-          chmd = MODE_SURFACE
+          chmd = MODE_SHALLOW
           if (ierr.eq.0) call ns_init(ierr, u=ulog, levv=lv, mode=lmd, stdv=stdv)
           if (ierr.eq.0) call nr_init(ierr, u=ulog, levv=lv, mode=chmd, stdv=stdv)
           if (ierr.eq.0) call nc_init(ierr, u=ulog, levv=lv, mode=chmd)
